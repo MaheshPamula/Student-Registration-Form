@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <div class="container" id="loginBox">
+        <h2>Login</h2>
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="User">
+        </div> <br>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="Pass">
+        </div><br>
+        <button class="btn-submit" onclick="handleLogin()">Login</button>
+    </div>
+
+
+
+
+    <div class="container hidden" id="regBox">
+        <h2>Student Registration</h2>
+        <form id="regForm">
+            <div class="row">
+                <div class="col">
+                    <label>Title</label>
+                    <select id="title">
+                        <option value="Mr.">Mr.</option>
+                        <option value="Ms.">Ms.</option>
+                        <option value="Mrs.">Mrs.</option>
+                    </select>
+                </div>
+                <div class="col">
+                    <label>Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Student ID</label>
+                <input type="text" id="sid" required>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="oppty@gmail.com">
+                </div>
+                <div class="col">
+                    <label>Mobile Number</label>
+                    <input type="text" id="mobile">
+                </div>
+            </div>
+
+
+
+
+            <label>Date of Birth</label>
+            <div class="row">
+                <div class="col"><select id="dobDay"></select></div>
+                <div class="col"><select id="dobMonth"></select></div>
+                <div class="col"><select id="dobYear" onchange="calcAge()"></select></div>
+            </div>
+            <p id="ageDisplay"></p>
+
+
+            <div class="row">
+                <div class="col">
+                    <label>Nationality</label>
+                    <select id="nation">
+                        <option value="India">India</option>
+                        <option value="USA">USA</option>
+                        <option value="UK">UK</option>
+                    </select>
+                </div>
+
+
+                <div class="col">
+                    <label>Aadhar Number</label>
+                    <input type="text" id="aadhar" maxlength="12" placeholder="12 digit adhar number">
+                </div>
+            </div>
+
+
+            <h3>Contact Information</h3>
+            <div class="row">
+                <div class="col">
+                    <label>Door No / Address</label>
+                    <input type="text" id="addr">
+                </div>
+
+
+                <div class="col">
+                    <label>City</label>
+                    <select id="city">
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Guntur">Guntur</option>
+                        <option value="Vijayawada">Vijayawada</option>
+                    </select>
+                </div>
+            </div>
+
+
+
+            <div class="row">
+                <div class="col">
+                    <label>State</label>
+                    <select id="state">
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Telangana">Telangana</option>
+                    </select>
+                </div>
+                <div class="col">
+                    <label>Pin Code</label>
+                    <input type="text" id="pin">
+                </div>
+            </div>
+
+            <h3>External Details</h3>
+            <div class="form-group">
+                <input type="checkbox" id="noParents" onchange="toggleGuardian()">
+                <label style="display: inline;">Don't have Father/Mother</label>
+            </div><br>
+
+            <div id="parentFields" class="row">
+                <div class="col">
+                    <label>Father/Mother Name</label>
+                    <input type="text" id="pName">
+                </div>
+                <div class="col">
+                    <label>Mobile Number</label>
+                    <input type="text" id="pMobile">
+                </div>
+            </div>
+
+            <div id="guardianFields" class="row hidden">
+                <div class="col">
+                    <label>Guardian Name</label>
+                    <input type="text" id="gName">
+                </div>
+                <div class="col">
+                    <label>Guardian Mobile</label>
+                    <input type="text" id="gMobile">
+                </div>
+            </div>
+
+            <h3>Other Extra Curricular Activities</h3>
+
+            <div class="checkbox-grid">
+
+                <label><input type="checkbox" name="hobby" value="Acting"> Acting</label>
+             <label><input type="checkbox" name="hobby" value="Arts/Crafts"> Arts/Crafts</label>
+                <label><input type="checkbox" name="hobby" value="Dancing"> Dancing</label>
+                <label><input type="checkbox" name="hobby" value="Drawing"> Drawing</label>
+                <label><input type="checkbox" name="hobby" value="Playing Drums"> Playing Drums</label>
+                <label><input type="checkbox" name="hobby" value="Playing Piano"> Playing Piano</label>
+                <label><input type="checkbox" name="hobby" value="Photography"> Photography</label>
+                <label><input type="checkbox" name="hobby" value="Programming"> Programming</label>
+                <label><input type="checkbox" name="hobby" value="Writing"> Writing</label>
+                <label><input type="checkbox" name="hobby" value="Singing"> Singing</label>
+            </div>
+
+            <h3>Sports</h3>
+
+            <div class="checkbox-grid">
+                <label><input type="checkbox" name="sport" value="Cricket"> Cricket</label>
+                <label><input type="checkbox" name="sport" value="Basketball"> Basketball</label>
+                <label><input type="checkbox" name="sport" value="Chess"> Chess</label>
+                <label><input type="checkbox" name="sport" value="Swimming"> Swimming</label>
+                <label><input type="checkbox" name="sport" value="Soccer"> Soccer</label>
+                <label><input type="checkbox" name="sport" value="Table Tennis"> Table Tennis</label>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+
+                <label>Any other interests?</label>
+                <textarea id="otherInterests" rows="3"></textarea>
+            </div>
+
+            <h3>Other Details</h3>
+            <div class="form-group">
+                <label>Do you have scholarship?</label>
+                <input type="radio" name="scholarship" value="Yes"> Yes
+                <input type="radio" name="scholarship" value="No"> No<br>
+            </div><br><br>
+
+            <div class="form-group">
+                <label>Do you plan to shift to another course?</label>
+                <input type="radio" name="shift" value="Yes"> Yes
+                <input type="radio" name="shift" value="No"> No
+            </div><br>
+
+            <div class="form-group">
+                <label>What is your plan after college?</label>
+
+                <select id="afterCollege">
+
+                    <option value="">--Please Select--</option>
+                    <option value="Take another Bachelor Degree">Take another Bachelor Degree</option>
+                    <option value="Take another Master Degree">Take another Master Degree</option>
+                    <option value="Prepare for IT Job">Prepare for IT Job</option>
+                    <option value="Government Job Preparation">Government Job Preparation</option>
+
+                </select>
+
+            </div>
+
+            <h3>Upload Image</h3>
+            <label>Upload photo as yourself</label>
+            <input type="file" id="photo" accept="image/*" onchange="previewImage(event)">
+            <img id="imgPreview" src="#" alt="Preview" class="hidden">
+
+            <div class="btn-container">
+                <button type="button" class="btn-submit" onclick="submitForm()">Submit</button>
+                <button type="reset" class="btn-reset" onclick="resetForm()">Reset</button>
+            </div>
+        </form>
+
+        <div id="tableSection" class="hidden">
+            <h3>Submitted Student Details</h3>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>DOB</th>
+                            <th>Mobile</th>
+                            <th>Nationality</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="overlay" class="overlay hidden" onclick="closeModal()"></div>
+    <div id="modal" class="hidden">
+        <h3>Student Profile</h3>
+        <div id="modalContent"></div>
+        <button class="btn-submit" onclick="closeModal()" style="margin-top: 15px;">Close</button>
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
